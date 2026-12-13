@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "pl.obrotomierz/open-data",
+  "description": "Polish savings bonds calculator, bank deposits and guarantees, municipal finances. CC BY 4.0.",
+  "title": "obrotomierz open data",
+  "version": "1.3.0",
+  "websiteUrl": "https://obrotomierz.pl/en/data/api/",
+  "icons": [
+    {
+      "src": "https://obrotomierz.pl/logo.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "1024x1024"
+      ]
+    },
+    {
+      "src": "https://obrotomierz.pl/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://obrotomierz.pl/mcp"
+    }
+  ]
+}

@@ -1,0 +1,1314 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "obrotomierz.pl open data API",
+    "version": "1.3.0",
+    "summary": "Read-only MCP server and open data files about savings, banks and local government finances in Poland.",
+    "description": "Everything here is free, needs no key and is licensed CC BY 4.0: credit obrotomierz.pl with a link to the dataset. The MCP server (Model Context Protocol, Streamable HTTP, stateless JSON-RPC 2.0) answers from the same published files. Human-readable documentation: https://obrotomierz.pl/en/data/api/ (Polish: https://obrotomierz.pl/dane/api/). obrotomierz.pl does not give financial advice.",
+    "license": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "contact": {
+      "name": "obrotomierz.pl",
+      "url": "https://obrotomierz.pl/kontakt/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://obrotomierz.pl"
+    }
+  ],
+  "externalDocs": {
+    "description": "Open data API and MCP server",
+    "url": "https://obrotomierz.pl/en/data/api/"
+  },
+  "tags": [
+    {
+      "name": "MCP",
+      "description": "Read-only MCP server for AI assistants"
+    },
+    {
+      "name": "Files",
+      "description": "Open data files, the same data as the MCP tools"
+    }
+  ],
+  "paths": {
+    "/mcp": {
+      "post": {
+        "tags": [
+          "MCP"
+        ],
+        "operationId": "mcp",
+        "summary": "MCP JSON-RPC endpoint (initialize, ping, tools/list, tools/call)",
+        "description": "One JSON-RPC 2.0 request per POST, one JSON response, no session. Protocol versions 2024-11-05 to 2025-11-25. Tools: get_polish_savings_bonds_offer, get_polish_savings_bond_series, get_retail_government_bonds_by_country, get_eu_bank_account_opening_bonuses, search_datasets, get_dataset, get_polish_deposit_rates, get_polish_personal_account_fees, get_knf_uokik_decisions_on_banks, get_polish_bank_fx_rates, get_polish_local_government_interest, get_polish_bank_bonuses_and_deposits, calculate_polish_savings_bonds, get_polish_municipality_profile, get_bank_deposit_guarantee. A tools/call result carries the tool output as JSON text in result.content[0].text; isError: true marks an error of the tool (for example a wrong argument). Batches are not supported. Notifications (requests without id) get 202 with an empty body.",
+        "parameters": [
+          {
+            "name": "MCP-Protocol-Version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "examples": [
+                "2025-06-18"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JsonRpcRequest"
+              },
+              "examples": {
+                "initialize": {
+                  "summary": "Start",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "initialize",
+                    "params": {
+                      "protocolVersion": "2025-06-18",
+                      "capabilities": {},
+                      "clientInfo": {
+                        "name": "example",
+                        "version": "1.0"
+                      }
+                    }
+                  }
+                },
+                "tools_list": {
+                  "summary": "List the tools",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/list"
+                  }
+                },
+                "get_polish_savings_bonds_offer": {
+                  "summary": "Polish savings bonds on sale now",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "get_polish_savings_bonds_offer",
+                      "arguments": {}
+                    }
+                  }
+                },
+                "get_polish_savings_bond_series": {
+                  "summary": "One Polish savings bond series",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "get_polish_savings_bond_series",
+                      "arguments": {
+                        "series": "EDO1136"
+                      }
+                    }
+                  }
+                },
+                "get_retail_government_bonds_by_country": {
+                  "summary": "Retail government bonds by country",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "get_retail_government_bonds_by_country",
+                      "arguments": {
+                        "country": "HU"
+                      }
+                    }
+                  }
+                },
+                "get_eu_bank_account_opening_bonuses": {
+                  "summary": "Bank account opening bonuses in the EU",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "get_eu_bank_account_opening_bonuses",
+                      "arguments": {
+                        "country": "PL"
+                      }
+                    }
+                  }
+                },
+                "search_datasets": {
+                  "summary": "Search obrotomierz open datasets",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "search_datasets",
+                      "arguments": {
+                        "query": "lokaty"
+                      }
+                    }
+                  }
+                },
+                "get_dataset": {
+                  "summary": "Rows of an obrotomierz open dataset",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "get_dataset",
+                      "arguments": {
+                        "id": "decyzje-knf-uokik",
+                        "limit": 5
+                      }
+                    }
+                  }
+                },
+                "get_polish_deposit_rates": {
+                  "summary": "Deposit and savings account rates in Polish banks",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "get_polish_deposit_rates",
+                      "arguments": {
+                        "type": "lokata",
+                        "term_months": 12,
+                        "limit": 5
+                      }
+                    }
+                  }
+                },
+                "get_polish_personal_account_fees": {
+                  "summary": "Personal account fees in Polish banks",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "get_polish_personal_account_fees",
+                      "arguments": {
+                        "bank": "mBank",
+                        "service": "prowadzenie_rachunku"
+                      }
+                    }
+                  }
+                },
+                "get_knf_uokik_decisions_on_banks": {
+                  "summary": "KNF and UOKiK decisions against Polish banks",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "get_knf_uokik_decisions_on_banks",
+                      "arguments": {
+                        "authority": "UOKiK",
+                        "year": 2026
+                      }
+                    }
+                  }
+                },
+                "get_polish_bank_fx_rates": {
+                  "summary": "Currency exchange rates in Polish banks",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "get_polish_bank_fx_rates",
+                      "arguments": {
+                        "currency": "EUR"
+                      }
+                    }
+                  }
+                },
+                "get_polish_local_government_interest": {
+                  "summary": "Interest earned by Polish local governments",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "get_polish_local_government_interest",
+                      "arguments": {
+                        "name": "Gdańsk"
+                      }
+                    }
+                  }
+                },
+                "get_polish_bank_bonuses_and_deposits": {
+                  "summary": "Bank account bonuses and deposits in Poland",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "get_polish_bank_bonuses_and_deposits",
+                      "arguments": {
+                        "category": "term_deposit",
+                        "limit": 5
+                      }
+                    }
+                  }
+                },
+                "calculate_polish_savings_bonds": {
+                  "summary": "Polish savings bonds calculator, net of tax",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "calculate_polish_savings_bonds",
+                      "arguments": {
+                        "amount_pln": 10000,
+                        "months": 48
+                      }
+                    }
+                  }
+                },
+                "get_polish_municipality_profile": {
+                  "summary": "Finances of a Polish municipality",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "get_polish_municipality_profile",
+                      "arguments": {
+                        "name": "Tuszyn"
+                      }
+                    }
+                  }
+                },
+                "get_bank_deposit_guarantee": {
+                  "summary": "Deposit guarantee of a bank",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "get_bank_deposit_guarantee",
+                      "arguments": {
+                        "bank": "Inbank"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC response (result or error)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonRpcResponse"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Notification accepted, empty body"
+          },
+          "400": {
+            "description": "Unsupported MCP-Protocol-Version header, a body that is not JSON, or anything other than a single JSON-RPC 2.0 message"
+          },
+          "405": {
+            "description": "Any method other than POST and OPTIONS"
+          }
+        }
+      }
+    },
+    "/dane/katalog.json": {
+      "get": {
+        "tags": [
+          "Files"
+        ],
+        "operationId": "catalog",
+        "summary": "Catalog of all open datasets with DOI, license, files and columns",
+        "description": "The same catalog the MCP tools search_datasets and get_dataset read. Built with every deployment of the site.",
+        "responses": {
+          "200": {
+            "description": "Catalog",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "datasets"
+                  ],
+                  "properties": {
+                    "license": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "datasets": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Dataset"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dane/{dataset}/{file}": {
+      "get": {
+        "tags": [
+          "Files"
+        ],
+        "operationId": "datasetFile",
+        "summary": "One CSV file of a dataset",
+        "description": "Use the path of a file from /dane/katalog.json (files[].path). Files with a date never change; most datasets also have an address without a date that always holds the latest version. UTF-8, comma-separated, header in the first row.",
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "example": "dlug-samorzadow"
+          },
+          {
+            "name": "file",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9.-]+\\.csv$"
+            },
+            "example": "dlug-gotowka-2026-11-21.csv"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSV file",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such file"
+          }
+        }
+      }
+    },
+    "/dane/api/oferty.json": {
+      "get": {
+        "tags": [
+          "Files"
+        ],
+        "operationId": "currentOffers",
+        "summary": "Current account bonuses and deposits of Polish banks (source of get_polish_bank_bonuses_and_deposits)",
+        "description": "Offers from the obrotomierz.pl catalog in ranking order, each with a link to its page on obrotomierz.pl. Not a dataset with a DOI: bonuses change often and the binding terms are in the bank rules. Offers whose enrollment has ended stay in the file until the next build; the MCP tool leaves them out.",
+        "responses": {
+          "200": {
+            "description": "Offers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Offers"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dane/obligacje/apka.json": {
+      "get": {
+        "tags": [
+          "Files"
+        ],
+        "operationId": "savingsBondsData",
+        "summary": "Polish savings bonds: every series and interest period (source of the calculator)",
+        "description": "Dataset \"Polish retail treasury savings bonds\" (DOI 10.5281/zenodo.23208023) in the form read by the obrotomierz savings bonds app and by calculate_polish_savings_bonds. The banki block belongs to the app and may change without notice.",
+        "responses": {
+          "200": {
+            "description": "Bond data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "format",
+                    "wersja",
+                    "oferta_od",
+                    "emisje",
+                    "oprocentowanie"
+                  ],
+                  "properties": {
+                    "format": {
+                      "type": "integer",
+                      "const": 1
+                    },
+                    "wersja": {
+                      "type": "string",
+                      "description": "Dataset version date"
+                    },
+                    "stan_mf": {
+                      "type": "string",
+                      "description": "Date of the Ministry of Finance sales data"
+                    },
+                    "oferta_od": {
+                      "type": "string",
+                      "description": "First day of the current offer (YYYY-MM-01)"
+                    },
+                    "emisje": {
+                      "type": "array",
+                      "description": "Every series since 1999",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "seria": {
+                            "type": "string"
+                          },
+                          "rodzina": {
+                            "type": "string"
+                          },
+                          "sprzedaz_od": {
+                            "type": "string"
+                          },
+                          "sprzedaz_do": {
+                            "type": "string"
+                          },
+                          "miesiace_do_wykupu": {
+                            "type": "integer"
+                          },
+                          "oprocentowanie_1_okres_pct": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "marza_pct": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "oplata_wykup_zl": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "oplata_wykup_rodzaj": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "oprocentowanie": {
+                      "type": "array",
+                      "description": "[series, interest period number, period start, rate in percent]",
+                      "items": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      }
+                    },
+                    "banki": {
+                      "type": "object",
+                      "description": "App data, not a stable API"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dane/banki-w-europie/lista.json": {
+      "get": {
+        "tags": [
+          "Files"
+        ],
+        "operationId": "euBankBonuses",
+        "summary": "Banks in 27 EU countries: account opening bonuses and fees, short form (source of get_eu_bank_account_opening_bonuses)",
+        "description": "Dataset \"Banks in 27 EU countries\" (DOI 10.5281/zenodo.23855547). Full columns: /dane/banki-w-europie/banki.csv.",
+        "responses": {
+          "200": {
+            "description": "Banks",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "k": {
+                        "type": "string",
+                        "description": "Country (ISO 3166-1 alpha-2)"
+                      },
+                      "n": {
+                        "type": "string",
+                        "description": "Bank"
+                      },
+                      "d": {
+                        "type": "string",
+                        "description": "Offer for individuals: konto, oszczednosci or nie"
+                      },
+                      "s": {
+                        "type": "string",
+                        "description": "Status of the check"
+                      },
+                      "b": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Opening bonus"
+                      },
+                      "be": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Opening bonus in EUR"
+                      },
+                      "c": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "Currency"
+                      },
+                      "dl": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "Deadline"
+                      },
+                      "f": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Monthly fee"
+                      },
+                      "fe": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Monthly fee in EUR"
+                      },
+                      "w": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "Fee waiver (Polish)"
+                      },
+                      "u": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "Source page"
+                      },
+                      "cp": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "Bonus conditions (Polish)"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "JsonRpcRequest": {
+        "type": "object",
+        "required": [
+          "jsonrpc",
+          "method"
+        ],
+        "properties": {
+          "jsonrpc": {
+            "const": "2.0"
+          },
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "initialize",
+              "notifications/initialized",
+              "ping",
+              "tools/list",
+              "tools/call"
+            ]
+          },
+          "params": {
+            "type": "object",
+            "description": "For tools/call: { name, arguments }. Arguments of each tool: components.schemas.<tool name>."
+          }
+        }
+      },
+      "JsonRpcResponse": {
+        "type": "object",
+        "required": [
+          "jsonrpc"
+        ],
+        "properties": {
+          "jsonrpc": {
+            "const": "2.0"
+          },
+          "id": {
+            "type": [
+              "integer",
+              "string",
+              "null"
+            ]
+          },
+          "result": {
+            "type": "object",
+            "description": "For tools/call: { content: [{ type: \"text\", text: \"<JSON>\" }], isError: boolean }"
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer"
+              },
+              "message": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "Dataset": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "url",
+          "license",
+          "files"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Dataset identifier, e.g. \"oprocentowanie-depozytow\"",
+            "examples": [
+              "dlug-samorzadow"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "description": "Title in Polish"
+          },
+          "title_en": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Title in English, null when the dataset page is only in Polish"
+          },
+          "description": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Dataset page on obrotomierz.pl"
+          },
+          "doi": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Zenodo DOI, null before the record is published",
+            "examples": [
+              "10.5281/zenodo.24262189"
+            ]
+          },
+          "license": {
+            "type": "string",
+            "const": "CC BY 4.0"
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Dataset version date"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "file",
+                "path",
+                "rows",
+                "columns"
+              ],
+              "properties": {
+                "file": {
+                  "type": "string",
+                  "description": "File name without date, used by get_dataset",
+                  "examples": [
+                    "dlug-gotowka"
+                  ]
+                },
+                "path": {
+                  "type": "string",
+                  "description": "Path of the dated CSV file",
+                  "examples": [
+                    "/dane/dlug-samorzadow/dlug-gotowka-2026-11-21.csv"
+                  ]
+                },
+                "rows": {
+                  "type": "integer"
+                },
+                "columns": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Offers": {
+        "type": "object",
+        "required": [
+          "format",
+          "built",
+          "offers"
+        ],
+        "properties": {
+          "format": {
+            "type": "integer",
+            "const": 1
+          },
+          "built": {
+            "type": "string"
+          },
+          "offers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "category",
+                "bank",
+                "product",
+                "url",
+                "checked_on"
+              ],
+              "properties": {
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "personal_account_bonus",
+                    "business_account_bonus",
+                    "term_deposit",
+                    "savings_account"
+                  ]
+                },
+                "bank": {
+                  "type": "string"
+                },
+                "product": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "Offer page on obrotomierz.pl"
+                },
+                "enrollment_until": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Last day to join; null = no end date announced"
+                },
+                "checked_on": {
+                  "type": "string",
+                  "description": "Date the offer was last checked at the bank"
+                },
+                "bonus_max_pln": {
+                  "type": "number"
+                },
+                "bonus_for_account_use_pln": {
+                  "type": "number"
+                },
+                "bonus_parts": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "amount_pln": {
+                        "type": "number"
+                      },
+                      "description_pl": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "rate_pct": {
+                  "type": "number"
+                },
+                "term_months": {
+                  "type": "integer"
+                },
+                "rate_period_pl": {
+                  "type": "string"
+                },
+                "rate_after_pl": {
+                  "type": "string"
+                },
+                "max_amount_pln": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "new_funds_only": {
+                  "type": "boolean"
+                },
+                "rate_conditions_pl": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "deposit_guarantee": {
+                  "type": "object",
+                  "properties": {
+                    "scheme": {
+                      "type": "string"
+                    },
+                    "country": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get_polish_savings_bonds_offer": {
+        "title": "Polish savings bonds on sale now: arguments",
+        "description": "Polish retail treasury savings bonds (obligacje oszczędnościowe Skarbu Państwa: OTS, ROR, DOR, TOS, COI, EDO, ROS, ROD) currently on sale: series code, term, first-period interest rate, inflation margin and early redemption fee, from the official issue letters of the Polish Ministry of Finance.",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "get_polish_savings_bond_series": {
+        "title": "One Polish savings bond series: arguments",
+        "description": "Details of one Polish retail treasury savings bond series by its code (for example EDO1136 or COI1130): terms, margin, early redemption fee and the interest rate in every interest period that has started.",
+        "type": "object",
+        "properties": {
+          "series": {
+            "type": "string",
+            "description": "Series code, e.g. EDO1136"
+          }
+        },
+        "required": [
+          "series"
+        ],
+        "additionalProperties": false
+      },
+      "get_retail_government_bonds_by_country": {
+        "title": "Retail government bonds by country: arguments",
+        "description": "Whether a country sells government bonds to individuals at issue and how they pay (inflation plus a fixed margin, market real rate, fixed, floating, step-up or prize), for all 195 countries, with the official source for each. Without a country: the number of countries in each category and the countries paying inflation plus a fixed margin.",
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "description": "Country name in English or Polish, or ISO 3166-1 alpha-2 code, e.g. \"Hungary\" or \"HU\""
+          }
+        },
+        "additionalProperties": false
+      },
+      "get_eu_bank_account_opening_bonuses": {
+        "title": "Bank account opening bonuses in the EU: arguments",
+        "description": "Banks in the 27 EU countries that pay a cash bonus for opening a personal current account, read one by one from bank websites, with the amount, deadline and source page. With a country code: every bank paying a bonus there. Without it: the number of banks with a bonus in each country. Bonuses whose deadline has passed are left out.",
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "description": "ISO 3166-1 alpha-2 code of an EU country, e.g. \"PL\", \"ES\", \"HU\""
+          }
+        },
+        "additionalProperties": false
+      },
+      "search_datasets": {
+        "title": "Search obrotomierz open datasets: arguments",
+        "description": "Catalog of all open datasets on obrotomierz.pl (Polish banks, deposits, fees, bonds, local governments, schools, healthcare): identifier, title, short description, files with columns and row counts, license (CC BY 4.0), link and DOI. An optional query ranks datasets by words in titles, descriptions and columns. Read rows with get_dataset.",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Words in Polish or English, e.g. \"lokaty\" or \"interest rates\""
+          }
+        },
+        "additionalProperties": false
+      },
+      "get_dataset": {
+        "title": "Rows of an obrotomierz open dataset: arguments",
+        "description": "Rows of one file of an obrotomierz.pl open dataset (identifier from search_datasets), exactly as in the published CSV. Optional filter: rows where a column contains a value (case and Polish accents ignored). Up to 200 rows per call; use offset for the next page.",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Dataset identifier, e.g. \"oprocentowanie-depozytow\""
+          },
+          "file": {
+            "type": "string",
+            "description": "File name from search_datasets; default: the first file"
+          },
+          "column": {
+            "type": "string",
+            "description": "Column to filter on; without it the value is searched in every column"
+          },
+          "value": {
+            "type": "string",
+            "description": "Text the column must contain"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Matching rows to skip (default 0)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Rows to return (default and maximum 200)"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "get_polish_deposit_rates": {
+        "title": "Deposit and savings account rates in Polish banks: arguments",
+        "description": "Interest rates on term deposits (lokata) and savings accounts (konto_oszczednosciowe) from the rate tables of Polish cooperative and commercial banks, highest first, with the promo flag, conditions, table date and source document. Promotions past their end date are left out.",
+        "type": "object",
+        "properties": {
+          "bank": {
+            "type": "string",
+            "description": "Part of the bank name, e.g. \"PKO\" or \"Brodnicy\""
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "lokata",
+              "konto_oszczednosciowe"
+            ],
+            "description": "lokata = term deposit, konto_oszczednosciowe = savings account"
+          },
+          "term_months": {
+            "type": "integer",
+            "description": "Deposit term in months, e.g. 3, 6 or 12"
+          },
+          "sector": {
+            "type": "string",
+            "enum": [
+              "spółdzielczy",
+              "komercyjny"
+            ],
+            "description": "Cooperative or commercial banks"
+          },
+          "promo": {
+            "type": "boolean",
+            "description": "true: only promotional rates; false: only standard rates"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Rows to return (default 20)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "get_polish_personal_account_fees": {
+        "title": "Personal account fees in Polish banks: arguments",
+        "description": "Fees for personal accounts in Polish banks, quoted word for word from the official fee information documents (dokument dotyczący opłat): account maintenance, cards, cash, transfers and more, with the document link. Without filters: the banks and their number of accounts.",
+        "type": "object",
+        "properties": {
+          "bank": {
+            "type": "string",
+            "description": "Part of the bank name, e.g. \"mBank\" or \"Pekao\""
+          },
+          "account": {
+            "type": "string",
+            "description": "Part of the account name"
+          },
+          "service": {
+            "type": "string",
+            "enum": [
+              "prowadzenie_rachunku",
+              "obsluga_karty",
+              "wydanie_karty",
+              "wyplata_gotowki",
+              "wplata_gotowki",
+              "przelew",
+              "przelew_wewnetrzny",
+              "przelew_natychmiastowy",
+              "przelew_sepa",
+              "przelew_walutowy",
+              "zlecenie_stale",
+              "polecenie_zaplaty",
+              "bankowosc_elektroniczna",
+              "powiadamianie_sms",
+              "zestawienie_transakcji",
+              "zaswiadczenie"
+            ],
+            "description": "Service code"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Rows to return (default 60)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "get_knf_uokik_decisions_on_banks": {
+        "title": "KNF and UOKiK decisions against Polish banks: arguments",
+        "description": "Decisions of the Polish Financial Supervision Authority (KNF) and the Office of Competition and Consumer Protection (UOKiK) against banks since 2020, newest first: date, bank, topic, fine in PLN, whether final, and a link to the official decision.",
+        "type": "object",
+        "properties": {
+          "bank": {
+            "type": "string",
+            "description": "Part of the bank name, e.g. \"Santander\""
+          },
+          "authority": {
+            "type": "string",
+            "enum": [
+              "KNF",
+              "UOKiK"
+            ]
+          },
+          "year": {
+            "type": "integer",
+            "description": "Year of the decision, e.g. 2025"
+          }
+        },
+        "additionalProperties": false
+      },
+      "get_polish_bank_fx_rates": {
+        "title": "Currency exchange rates in Polish banks: arguments",
+        "description": "Monthly averages of buy and sell rates for CHF, EUR, USD and GBP in the exchange rate tables of 22 Polish banks since 2000, with the NBP mid rate, median spread and median sell markup over NBP in percent. Default: the latest month, lowest spread first.",
+        "type": "object",
+        "properties": {
+          "currency": {
+            "type": "string",
+            "enum": [
+              "CHF",
+              "EUR",
+              "USD",
+              "GBP"
+            ]
+          },
+          "month": {
+            "type": "string",
+            "description": "Month as YYYY-MM, e.g. \"2008-08\"; default: the latest month in the dataset"
+          },
+          "bank": {
+            "type": "string",
+            "description": "Part of the bank name, e.g. \"Millennium\""
+          }
+        },
+        "additionalProperties": false
+      },
+      "get_polish_local_government_interest": {
+        "title": "Interest earned by Polish local governments: arguments",
+        "description": "Interest that a Polish municipality (gmina), county (powiat), city or voivodeship earned on its cash in 2024 and 2025, from Ministry of Finance reports (Rb-27S, Rb-N): interest, average cash, the implied rate and a quality class with its reason. Search by name or TERYT code.",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name or part of it, e.g. \"Gdańsk\" or \"bolesławiecki\""
+          },
+          "teryt": {
+            "type": "string",
+            "description": "TERYT code or its beginning, e.g. \"2261011\" or \"02\""
+          },
+          "year": {
+            "type": "integer",
+            "enum": [
+              2024,
+              2025
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Rows to return (default 20)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "get_polish_bank_bonuses_and_deposits": {
+        "title": "Bank account bonuses and deposits in Poland: arguments",
+        "description": "Current offers of Polish banks from the obrotomierz.pl catalog, each checked at the bank: cash bonuses for opening a personal or business account (maximum amount, the part paid just for using the account, bonus parts, enrollment deadline) and term deposits and savings accounts (annual rate, term, amount limit, rate conditions, deposit guarantee), each with a link to its page on obrotomierz.pl. Offers whose enrollment has ended are left out.",
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "personal_account_bonus",
+              "business_account_bonus",
+              "term_deposit",
+              "savings_account"
+            ],
+            "description": "personal_account_bonus, business_account_bonus, term_deposit or savings_account; default: all"
+          },
+          "bank": {
+            "type": "string",
+            "description": "Part of the bank name, e.g. \"mBank\" or \"Pekao\""
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Offers to return (default 40)"
+          }
+        },
+        "additionalProperties": false
+      },
+      "calculate_polish_savings_bonds": {
+        "title": "Polish savings bonds calculator, net of tax: arguments",
+        "description": "How much Polish retail treasury savings bonds from the current offer (ROR, DOR, TOS, COI, EDO; with family_800_plus also ROS and ROD) pay out after a given number of months on a regular account, net of the 19% capital gains tax (podatek Belki) and early redemption fees, family by family. Later interest periods follow an assumed inflation and NBP reference rate (default: the latest values in the dataset); bonds that mature earlier are bought again on the current terms. Same calculation engine as the obrotomierz savings bonds app.",
+        "type": "object",
+        "properties": {
+          "amount_pln": {
+            "type": "number",
+            "minimum": 100,
+            "maximum": 100000000,
+            "description": "Amount invested at the start in PLN; rounded down to full 100 PLN (one bond costs 100 PLN)"
+          },
+          "months": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 240,
+            "description": "How long the money stays invested, in months, e.g. 12, 48 or 120"
+          },
+          "inflation_pct": {
+            "type": "number",
+            "description": "Assumed CPI inflation in percent per year for later interest periods; default: the latest inflation in the dataset"
+          },
+          "nbp_rate_pct": {
+            "type": "number",
+            "description": "Assumed NBP reference rate in percent (ROR and DOR); default: the latest rate in the dataset"
+          },
+          "family_800_plus": {
+            "type": "boolean",
+            "description": "Also ROS and ROD family bonds, sold only to recipients of the Rodzina 800+ child benefit"
+          }
+        },
+        "required": [
+          "amount_pln",
+          "months"
+        ],
+        "additionalProperties": false
+      },
+      "get_polish_municipality_profile": {
+        "title": "Finances of a Polish municipality: arguments",
+        "description": "Profile of a Polish municipality (gmina) or city, also a county (powiat) or voivodeship, by name or TERYT code, from obrotomierz.pl open datasets: debt, cash and deposits and revenue at the end of each year since 2014 (Ministry of Finance reports), interest earned on cash in 2024 and 2025, the bank holding most of its accounts and recent tenders for budget banking services, with a link to the municipality page on obrotomierz.pl. When several units share a name, returns the candidates with their TERYT codes.",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the municipality or city, e.g. \"Tuszyn\" or \"Gdańsk\""
+          },
+          "teryt": {
+            "type": "string",
+            "description": "TERYT code: 7 digits for a gmina (e.g. \"1006113\"), 4 for a city with county rights or a county (e.g. \"2261\"), 2 for a voivodeship"
+          }
+        },
+        "additionalProperties": false
+      },
+      "get_bank_deposit_guarantee": {
+        "title": "Deposit guarantee of a bank: arguments",
+        "description": "Is money in a given bank covered by a deposit guarantee, and by which country: search about 4,600 banks in all 27 EU countries by name and get the scheme that covers up to EUR 100,000. Also tells banks apart from about 1,100 payment and e-money institutions (such as Wise or ZEN), which are not banks and have no deposit guarantee. For Poland it covers cooperative banks, credit unions (SKOK) and branches, with the Polish BFG or the scheme of the home country. From the obrotomierz.pl datasets \"Banks in Poland\" and \"Banks in 27 EU countries\" (ECB and KNF lists) and the EBA register of payment institutions.",
+        "type": "object",
+        "properties": {
+          "bank": {
+            "type": "string",
+            "description": "Part of the name of a bank or payment institution, or a Polish bank website, e.g. \"Inbank\", \"pekao\", \"Revolut\" or \"Wise\""
+          },
+          "country": {
+            "type": "string",
+            "description": "ISO 3166-1 alpha-2 code of an EU country to search in, e.g. \"PL\" or \"LT\"; default: all"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Banks to return (default 10)"
+          }
+        },
+        "required": [
+          "bank"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}
