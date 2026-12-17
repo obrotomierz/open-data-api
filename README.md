@@ -67,7 +67,10 @@ examples of `POST /mcp`).
 
 ## Datasets
 
-See [DATASETS.md](DATASETS.md): 30 datasets, all with a DOI.
+See [DATASETS.md](DATASETS.md): 36 datasets, 30 of them with a DOI.
+Among the newer ones is the public warnings list of the Polish Financial Supervision Authority (KNF),
+the firms it reported to prosecutors, as a CSV refreshed every month:
+https://obrotomierz.pl/dane/ostrzezenia-knf/
 
 ## Privacy
 
