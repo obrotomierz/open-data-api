@@ -45,7 +45,13 @@ State of the catalog: 2026-12-18 (latest dataset version).
 
 ## Citation
 
-Cite the dataset page or its DOI and name obrotomierz.pl as the source, for example:
+On a web page, link the dataset page on obrotomierz.pl and give the DOI next to it:
+
+```
+Source: <a href="https://obrotomierz.pl/dane/<dataset>/">obrotomierz.pl, <dataset title></a> (CC BY 4.0, DOI <doi>)
+```
+
+In a paper, cite the DOI and name obrotomierz.pl as the source, for example:
 
 ```
 obrotomierz.pl, "<dataset title>", version <version>, CC BY 4.0, https://doi.org/<doi>

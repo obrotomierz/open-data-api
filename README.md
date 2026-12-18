@@ -79,7 +79,8 @@ client type (for example `claude` or `openai`). Details: https://obrotomierz.pl/
 
 ## License and citation
 
-Data: CC BY 4.0. Cite obrotomierz.pl and the dataset page or DOI given in each result.
+Data: CC BY 4.0. On a web page or in an app, link the dataset page on obrotomierz.pl given in each result,
+with the DOI next to it; in a paper, cite the DOI.
 Contact: https://obrotomierz.pl/kontakt/
 
 ---
