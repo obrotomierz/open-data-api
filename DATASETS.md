@@ -1,6 +1,6 @@
 # Datasets
 
-36 datasets published on obrotomierz.pl/dane/, 30 with a DOI on Zenodo, the others pending. License: CC BY 4.0. Machine-readable list: https://obrotomierz.pl/dane/katalog.json
+36 datasets published on obrotomierz.pl/dane/, 31 with a DOI on Zenodo, the others pending. License: CC BY 4.0. Machine-readable list: https://obrotomierz.pl/dane/katalog.json
 
 State of the catalog: 2026-12-18 (latest dataset version).
 
@@ -13,7 +13,7 @@ State of the catalog: 2026-12-18 (latest dataset version).
 | Balance sheets of Polish cooperative banks | [bilanse-bankow-spoldzielczych](https://obrotomierz.pl/dane/bilanse-bankow-spoldzielczych/) | [10.5281/zenodo.24848173](https://doi.org/10.5281/zenodo.24848173) | 2026-11-23 | 1 |
 | Price of 1 m² used for the Polish housing savings book guarantee premium, since 1958 | [cena-m2-premia-gwarancyjna](https://obrotomierz.pl/dane/cena-m2-premia-gwarancyjna/) | [10.5281/zenodo.24310824](https://doi.org/10.5281/zenodo.24310824) | 2026-11-25 | 1 |
 | Asking prices of new flats in Polish municipalities | [ceny-mieszkan](https://obrotomierz.pl/dane/ceny-mieszkan/) | pending | 2026-12-13 | 3 |
-| Housing transaction prices in Polish municipalities | [ceny-transakcyjne-mieszkan](https://obrotomierz.pl/dane/ceny-transakcyjne-mieszkan/) | pending | 2026-12-18 | 3 |
+| Housing transaction prices in Polish municipalities | [ceny-transakcyjne-mieszkan](https://obrotomierz.pl/dane/ceny-transakcyjne-mieszkan/) | [10.5281/zenodo.25333824](https://doi.org/10.5281/zenodo.25333824) | 2026-12-18 | 3 |
 | Decyzje KNF i UOKiK wobec banków od 2020 roku | [decyzje-knf-uokik](https://obrotomierz.pl/dane/decyzje-knf-uokik/) | [10.5281/zenodo.24868129](https://doi.org/10.5281/zenodo.24868129) | 2026-12-05 | 1 |
 | Debt and cash of Polish local government units, 2014-2026 | [dlug-samorzadow](https://obrotomierz.pl/dane/dlug-samorzadow/) | [10.5281/zenodo.24262189](https://doi.org/10.5281/zenodo.24262189) | 2026-11-21 | 2 |
 | Finances of Polish public hospitals and clinics (SPZOZ) 2022-2025 | [finanse-szpitali](https://obrotomierz.pl/dane/finanse-szpitali/) | [10.5281/zenodo.25376595](https://doi.org/10.5281/zenodo.25376595) | 2026-12-17 | 1 |
